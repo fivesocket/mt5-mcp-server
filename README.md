@@ -30,6 +30,7 @@ Add `--read-only` for account data only. Source: [`npm/`](npm) and [`python/`](p
 | Path | What it is |
 |---|---|
 | [`configs/`](configs) | MCP configs for Claude Code, Cursor, VS Code and Kiro, full access and read-only |
+| [`.cursor-plugin/`](.cursor-plugin) and [`mcp.json`](mcp.json) | Cursor plugin manifest and its MCP server, with the logo in [`assets/`](assets) |
 | [`examples/python/`](examples/python) | Python client (standard library only), plus scripts to read an account and place an order |
 | [`examples/typescript/`](examples/typescript) | TypeScript client using `fetch`, runnable with Node 22.18+ or Bun, no dependencies |
 | [`examples/curl/`](examples/curl) | Shell scripts: read an account, place an order, and walk the MCP OAuth discovery |
