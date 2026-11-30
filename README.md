@@ -12,7 +12,7 @@ It works without a Windows PC, VPS or open MT5 terminal, unlike MetaTrader 5's b
 - **Docs:** https://docs.fivesocket.com/mcp
 - **Glama:** [server listing](https://glama.ai/mcp/servers/fivesocket/mt5-mcp-server) and [hosted connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
 - **REST API:** `https://api.fivesocket.com/v1`, reference at https://docs.fivesocket.com
-- **Pricing:** Starter $9.99 a month for 1 MT5 account, Prop $19.99 for 3, Plus $29.99 for 5, Scale $79.99 for 20. Link your MT5 account and try it free, no card: 24 hours or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime. https://fivesocket.com/pricing
+- **Pricing:** Starter $9.99 a month for 1 MT5 account, Prop $19.99 for 3, Plus $29.99 for 5, Scale $79.99 for 20. Link your MT5 account and try it free, no card: 7 days or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime. https://fivesocket.com/pricing
 
 > The server runs at the URLs above, so there is nothing to install or build to use it from an assistant. This repository holds client configs for every MCP client and small, runnable examples that call the same accounts from your own code over the REST API.
 
@@ -219,7 +219,7 @@ Errors share one envelope, `{"error": {"code", "message", "requestId"}}`. `202 a
 
 **Does it need Windows?** No. FiveSocket runs the MT5 terminal for you.
 
-**Is there a free trial?** Yes. Link your MT5 account and try it free, no card: 24 hours or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime.
+**Is there a free trial?** Yes. Link your MT5 account and try it free, no card: 7 days or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime.
 
 **Is there a REST API too?** Yes. See [Use it from your own code](#use-it-from-your-own-code-rest-api) and https://docs.fivesocket.com
 
