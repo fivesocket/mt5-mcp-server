@@ -1,75 +1,72 @@
-# MT5 MCP Server: connect MetaTrader 5 to Claude, ChatGPT, Cursor and Kiro
+# MT5 MCP server for Claude, ChatGPT, Cursor, and Kiro
 
 [![FiveSocket MT5 MCP connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5/badges/score.svg)](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
 
-**FiveSocket is a hosted MT5 MCP server.** Link your MetaTrader 5 account once in the browser, then ask Claude, ChatGPT, Cursor or any MCP client about your balance, positions, trade history and charts. It runs backtests on your broker's own candles, and for FTMO, FundedNext and The5ers accounts an order guard checks every order placed through FiveSocket against the daily loss and maximum loss limits. With your permission, it can also place trades.
+FiveSocket is a hosted MetaTrader 5 MCP server and REST API. Link your MT5 account once in the browser, then ask Claude, ChatGPT, Cursor, VS Code, or Kiro for live balance, open positions, trade history, and broker candles. It runs bar-based backtests on your broker's own candle data, checks orders against FTMO, FundedNext, and The5ers daily loss and max drawdown rules before they hit the broker, and places trades when you turn execution on.
 
-It works without a Windows PC, VPS or open MT5 terminal, unlike MetaTrader 5's built-in MCP, which runs inside the desktop terminal and needs it open. No Python, and no broker password in a config file.
+You do not need a Windows PC, a forex VPS, or an open MT5 terminal. MetaTrader 5's built-in MCP only works while the desktop terminal is running on your own machine. FiveSocket hosts the terminal on our side, so nothing runs locally and your broker password never sits in a config file.
 
-- **Server URL:** `https://api.fivesocket.com/mcp`
-- **Read-only server URL:** `https://api.fivesocket.com/mcp/read`
-- **Website and setup guide:** https://fivesocket.com/mcp
-- **Docs:** https://docs.fivesocket.com/mcp
-- **Glama:** [server listing](https://glama.ai/mcp/servers/fivesocket/mt5-mcp-server) and [hosted connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
-- **REST API:** `https://api.fivesocket.com/v1`, reference at https://docs.fivesocket.com
-- **Pricing:** Starter $9.99 a month for 1 MT5 account, Prop $19.99 for 3, Plus $29.99 for 5, Scale $79.99 for 20. Link your MT5 account and try it free, no card: 7 days or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime. https://fivesocket.com/pricing
+- Full MCP URL: `https://api.fivesocket.com/mcp`
+- Read-only MCP URL: `https://api.fivesocket.com/mcp/read`
+- REST API base: `https://api.fivesocket.com/v1` (reference at [docs.fivesocket.com](https://docs.fivesocket.com))
+- Setup guides: [fivesocket.com/mcp](https://fivesocket.com/mcp) and [docs.fivesocket.com/mcp](https://docs.fivesocket.com/mcp)
+- Glama: [server listing](https://glama.ai/mcp/servers/fivesocket/mt5-mcp-server) and [hosted connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
+- Pricing: Starter $9.99/mo (1 MT5 account), Prop $19.99/mo (3 accounts), Plus $29.99/mo (5 accounts), Scale $79.99/mo (20 accounts). Link an MT5 account for 7 days or 100 calls free with no card required, then a 7-day card trial. See [fivesocket.com/pricing](https://fivesocket.com/pricing).
 
-> The server runs at the URLs above, so there is nothing to install or build to use it from an assistant. This repository holds client configs for every MCP client and small, runnable examples that call the same accounts from your own code over the REST API.
+Because the MCP server runs at the URLs above, you do not need to install anything to connect an assistant. This repository holds client config files, stdio bridge packages, and runnable REST API examples.
 
-## Install as a local (stdio) MCP server
+## Local stdio bridge
 
-For clients that only run local MCP servers, the connector packages start the same hosted server over stdio and open your browser to sign in:
+If your MCP client only speaks local stdio, use the thin bridge packages below. They connect to the same hosted server and open your browser for OAuth sign-in.
 
-- npm: [`fivesocket-mt5-mcp`](https://www.npmjs.com/package/fivesocket-mt5-mcp): `"command": "npx", "args": ["-y", "fivesocket-mt5-mcp"]`
-- PyPI: [`fivesocket-mt5-mcp`](https://pypi.org/project/fivesocket-mt5-mcp/): `"command": "uvx", "args": ["fivesocket-mt5-mcp"]` (needs Node.js 20+)
+- npm: [`fivesocket-mt5-mcp`](https://www.npmjs.com/package/fivesocket-mt5-mcp) (`"command": "npx", "args": ["-y", "fivesocket-mt5-mcp"]`)
+- PyPI: [`fivesocket-mt5-mcp`](https://pypi.org/project/fivesocket-mt5-mcp/) (`"command": "uvx", "args": ["fivesocket-mt5-mcp"]`, requires Node.js 20+)
 
-Add `--read-only` for account data only. Source: [`npm/`](npm) and [`python/`](python).
+Pass `--read-only` to limit the bridge to account reads. Source lives in [`npm/`](npm) and [`python/`](python).
 
-## What's in this repo
+## What is in this repo
 
 | Path | What it is |
-|---|---|
-| [`configs/`](configs) | MCP configs for Claude Code, Cursor, VS Code and Kiro, full access and read-only |
-| [`.cursor-plugin/`](.cursor-plugin) and [`mcp.json`](mcp.json) | Cursor plugin manifest and its MCP server, with the logo in [`assets/`](assets) |
-| [`examples/python/`](examples/python) | Python client (standard library only), plus scripts to read an account and place an order |
-| [`examples/typescript/`](examples/typescript) | TypeScript client using `fetch`, runnable with Node 22.18+ or Bun, no dependencies |
-| [`examples/curl/`](examples/curl) | Shell scripts: read an account, place an order, and walk the MCP OAuth discovery |
+| --- | --- |
+| [`configs/`](configs) | Full-access and read-only MCP configs for Claude Code, Cursor, VS Code, and Kiro |
+| [`.cursor-plugin/`](.cursor-plugin) and [`mcp.json`](mcp.json) | Cursor plugin manifest and server definition, with icon assets in [`assets/`](assets) |
+| [`examples/python/`](examples/python) | Zero-dependency Python scripts for reading an account and placing an order |
+| [`examples/typescript/`](examples/typescript) | TypeScript client using `fetch` for Node 22.18+ or Bun |
+| [`examples/curl/`](examples/curl) | Shell scripts for reading an account, placing an order, and checking MCP OAuth discovery |
 
 ## Why a hosted MT5 MCP server
 
-Most MT5 MCP servers are local Python projects. They need a Windows machine with the MetaTrader 5 terminal open and logged in, algorithmic trading switched on, and your login and password in a config file. They only reach apps on that same computer.
+Most open-source MT5 MCP servers wrap MetaQuotes' local Python package. That forces you to run Windows with MT5 logged in all day, enable algorithmic trading, put your broker password into a local config file, and stay on that one machine.
 
 | | Self-hosted MT5 MCP servers | FiveSocket |
-|---|---|---|
+| --- | --- | --- |
 | Needs Windows or a VPS | Yes | No |
 | MT5 terminal must stay open | Yes | No |
-| Broker password stored in a config file | Usually | No. You enter it once in the browser and it is encrypted |
-| Works in Claude on the web, ChatGPT and phone apps | Only if you publish it yourself | Yes |
-| Sign-in | None or a static key | OAuth: you approve exactly what the assistant can do |
-| Every MT5 broker, including prop firms | Yes | Yes |
+| Broker password in a local config file | Usually | No. Entered once in the browser and encrypted at rest |
+| Works in Claude web, ChatGPT, and mobile apps | Only if you expose your own host | Yes |
+| Auth model | None or static key | OAuth with scoped permissions you can revoke anytime |
+| Works with prop firms and any MT5 broker | Yes | Yes |
 
-A longer comparison: https://fivesocket.com/mt5-mcp-server-comparison
+Full comparison: [fivesocket.com/mt5-mcp-server-comparison](https://fivesocket.com/mt5-mcp-server-comparison).
 
 ## Connect in about a minute
 
-1. Sign up at https://fivesocket.com and link your MT5 account (login, password and server name) in the browser. The password goes straight to FiveSocket over HTTPS and is never shown to your assistant.
-2. Add the server to your assistant using one of the guides below.
-3. Sign in and approve what the assistant may do: see your accounts, read account data, and (only if you allow it) trade.
-4. Ask: "What's my balance?"
+1. Sign up at [fivesocket.com](https://fivesocket.com) and link your MT5 login, password, and server name in the browser. Your assistant never sees the broker password.
+2. Add FiveSocket to your client using one of the sections below.
+3. Approve the scopes you want (read-only by default, trading only if you opt in).
+4. Ask, "What is my balance?"
 
-### Try it on the demo account
+### Try the read-only demo first
 
-To try it before linking your own account, sign up at https://app.fivesocket.com, open https://app.fivesocket.com/demo and turn the demo on. Your assistant can then read a read-only demo account with the id `demo`: balance, positions, history, candles, symbols and backtests. Trading on it is refused. Then link your own MT5 demo account to see live data from your broker.
+Sign up at [app.fivesocket.com](https://app.fivesocket.com), open [app.fivesocket.com/demo](https://app.fivesocket.com/demo), and turn the demo on. Your assistant can immediately query account `demo` for balance, positions, trade history, candles, symbol specs, and backtests before you connect a real broker login. Orders on `demo` are refused.
 
-### Claude (claude.ai, Claude Desktop, iPhone and Android)
+### Claude (claude.ai, Claude Desktop, iOS, Android)
 
-**Read-only, one click:** open https://claude.ai/directory/fivesocket-mt5 (or search for FiveSocket under Settings → Connectors) and choose **Connect**.
+For one-click read-only access, open [claude.ai/directory/fivesocket-mt5](https://claude.ai/directory/fivesocket-mt5) or search for FiveSocket under Settings -> Connectors and click Connect.
 
-**With trading:** Settings → Connectors → **Add custom connector**, name it FiveSocket, paste `https://api.fivesocket.com/mcp`, and sign in. Custom connectors depend on your Claude plan.
+For trading access, open Settings -> Connectors -> Add custom connector, name it FiveSocket, paste `https://api.fivesocket.com/mcp`, and sign in. Custom connectors depend on your Claude plan.
 
-Claude Desktop uses the same Settings → Connectors screen; there is no `claude_desktop_config.json` entry to write, because FiveSocket is a remote server with OAuth sign-in. Connectors you add on claude.ai or in Claude Desktop are also available in the Claude mobile apps.
-
-Guide: https://fivesocket.com/connect-mt5-to-claude
+Claude Desktop uses the same Settings -> Connectors screen, so you do not need to edit `claude_desktop_config.json`. Connectors added on web or Desktop sync to the Claude mobile apps. Full guide: [fivesocket.com/connect-mt5-to-claude](https://fivesocket.com/connect-mt5-to-claude).
 
 ### Claude Code
 
@@ -77,7 +74,7 @@ Guide: https://fivesocket.com/connect-mt5-to-claude
 claude mcp add --transport http fivesocket https://api.fivesocket.com/mcp
 ```
 
-Then run `/mcp` inside Claude Code and choose **fivesocket** to sign in.
+Run `/mcp` inside Claude Code and pick `fivesocket` to sign in.
 
 Read-only ([`configs/claude-code-read-only.sh`](configs/claude-code-read-only.sh)):
 
@@ -87,17 +84,15 @@ claude mcp add --transport http fivesocket-read https://api.fivesocket.com/mcp/r
 
 ### ChatGPT
 
-1. Settings → Apps & Connectors → Advanced → turn on **Developer mode**.
-2. Back in Apps & Connectors choose **Create**, name it FiveSocket, paste `https://api.fivesocket.com/mcp` as the MCP server URL, and choose **OAuth**.
-3. Sign in to FiveSocket when asked.
+1. Open Settings -> Apps & Connectors -> Advanced and turn on Developer mode.
+2. Return to Apps & Connectors, choose Create, name it FiveSocket, paste `https://api.fivesocket.com/mcp` (or `/mcp/read` for read-only), and choose OAuth.
+3. Sign in to FiveSocket when prompted.
 
-Developer mode availability depends on your ChatGPT plan, and a workspace admin may need to allow custom connectors. For a read-only connection, paste `https://api.fivesocket.com/mcp/read` instead.
-
-Guide: https://fivesocket.com/connect-mt5-to-chatgpt
+Developer mode depends on your ChatGPT plan, and workspace admins may need to allow custom connectors. Guide: [fivesocket.com/connect-mt5-to-chatgpt](https://fivesocket.com/connect-mt5-to-chatgpt).
 
 ### Cursor
 
-Add this to `~/.cursor/mcp.json` (also in [`configs/cursor.json`](configs/cursor.json)):
+Add this to `~/.cursor/mcp.json` (also in [`configs/cursor.json`](configs/cursor.json), read-only in [`configs/cursor-read-only.json`](configs/cursor-read-only.json)):
 
 ```json
 {
@@ -109,11 +104,9 @@ Add this to `~/.cursor/mcp.json` (also in [`configs/cursor.json`](configs/cursor
 }
 ```
 
-Read-only: [`configs/cursor-read-only.json`](configs/cursor-read-only.json).
-
 ### VS Code
 
-Add this to `.vscode/mcp.json` (also in [`configs/vscode.json`](configs/vscode.json)):
+Add this to `.vscode/mcp.json` (also in [`configs/vscode.json`](configs/vscode.json), read-only in [`configs/vscode-read-only.json`](configs/vscode-read-only.json)):
 
 ```json
 {
@@ -126,9 +119,7 @@ Add this to `.vscode/mcp.json` (also in [`configs/vscode.json`](configs/vscode.j
 }
 ```
 
-Read-only: [`configs/vscode-read-only.json`](configs/vscode-read-only.json).
-
-Guide for Cursor and VS Code: https://fivesocket.com/connect-mt5-to-cursor
+Guide for Cursor and VS Code: [fivesocket.com/connect-mt5-to-cursor](https://fivesocket.com/connect-mt5-to-cursor).
 
 ### Kiro
 
@@ -136,7 +127,7 @@ Read-only: [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kir
 
 With trading: [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=fivesocket&config=%7B%22url%22%3A%22https%3A%2F%2Fapi.fivesocket.com%2Fmcp%22%2C%22oauthScopes%22%3A%5B%22accounts%3Aread%22%2C%22data%3Aread%22%2C%22trading%3Aexecute%22%5D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-Or add this to `~/.kiro/settings/mcp.json` (also in [`configs/kiro-read-only.json`](configs/kiro-read-only.json); with trading: [`configs/kiro.json`](configs/kiro.json)):
+Or add this to `~/.kiro/settings/mcp.json` (also in [`configs/kiro-read-only.json`](configs/kiro-read-only.json) and [`configs/kiro.json`](configs/kiro.json)):
 
 ```json
 {
@@ -149,32 +140,32 @@ Or add this to `~/.kiro/settings/mcp.json` (also in [`configs/kiro-read-only.jso
 }
 ```
 
-Kiro opens the FiveSocket sign-in in your browser the first time it connects, in Kiro IDE and Kiro CLI. Keep `oauthScopes`: without it Kiro asks for `openid email profile offline_access`, which FiveSocket does not issue.
+Keep `oauthScopes` in place. Without it, Kiro requests `openid email profile offline_access`, which FiveSocket does not issue.
 
 ### Any other MCP client
 
-Use the Streamable HTTP URL `https://api.fivesocket.com/mcp` (or `https://api.fivesocket.com/mcp/read` for read-only access). The client must support OAuth sign-in for remote MCP servers. [`examples/curl/mcp-discovery.sh`](examples/curl/mcp-discovery.sh) shows the discovery a client performs: a `401` with `WWW-Authenticate`, the protected-resource metadata, then the authorization-server metadata (dynamic client registration, OAuth 2.1 with S256 PKCE).
+Point any Streamable HTTP MCP client that supports OAuth 2.1 (dynamic client registration + S256 PKCE) at `https://api.fivesocket.com/mcp` or `https://api.fivesocket.com/mcp/read`. See [`examples/curl/mcp-discovery.sh`](examples/curl/mcp-discovery.sh) for the discovery handshake.
 
-## What you can ask
+## Example prompts
 
-- "What's my balance and free margin across my MT5 accounts?"
-- "Show my open positions and their floating profit."
-- "Summarise my closed trades this month by symbol."
-- "Pull the last 200 H1 candles for EURUSD and describe the trend."
-- "What is the contract size and minimum lot on XAUUSD?"
-- "Close half of my GBPUSD position." (only with trading allowed)
+- "What is my balance and free margin across my MT5 accounts?"
+- "Show my open positions and floating profit."
+- "Break down my closed trades this month by symbol."
+- "Check my remaining FTMO daily loss headroom before I open a trade."
+- "Backtest an EMA crossover on EURUSD H1 using my broker's candles."
+- "Close half of my GBPUSD position." (requires trading permission)
 
-## Tools
+## MCP tools
 
-**Read tools** (`/mcp` and `/mcp/read`): `list_connected_accounts`, `get_account_balance`, `get_open_positions`, `get_account_snapshot`, `list_closed_trades`, `list_deals`, `list_historical_orders`, `get_candles`, `get_symbol_specifications`, `export_history_page`, `prop_status`, `run_backtest`.
+Read tools on `/mcp` and `/mcp/read` are `list_connected_accounts`, `get_account_balance`, `get_open_positions`, `get_account_snapshot`, `list_closed_trades`, `list_deals`, `list_historical_orders`, `get_candles`, `get_symbol_specifications`, `export_history_page`, `prop_status`, and `run_backtest`.
 
-**Trading tools** (`/mcp` only, and only after you allow trading): `get_execution_configuration`, `configure_execution`, `disable_execution`, `get_execution_capabilities`, `list_working_orders`, `get_order_status`, `get_executable_symbols`, `submit_order`, `modify_order`, `cancel_order`, `modify_position_protection`, `close_position`, `reconcile_execution_command`.
+Trading tools on `/mcp` (only visible after you grant `trading:execute`) are `get_execution_configuration`, `configure_execution`, `disable_execution`, `get_execution_capabilities`, `list_working_orders`, `get_order_status`, `get_executable_symbols`, `submit_order`, `modify_order`, `cancel_order`, `modify_position_protection`, `close_position`, and `reconcile_execution_command`.
 
-Your assistant sees only the tools your approved scopes allow. Full descriptions: https://docs.fivesocket.com/mcp
+Full tool reference: [docs.fivesocket.com/mcp](https://docs.fivesocket.com/mcp).
 
-## Use it from your own code (REST API)
+## Use the same accounts from code (REST API)
 
-The same accounts are available over a REST API with an API key, for scripts, dashboards, journals and bots. Create a key in the FiveSocket dashboard with the smallest set of scopes you need (`accounts:read` and `data:read` for reading; add `trading:execute` only to trade).
+Every linked account is also reachable over HTTPS with an API key. Create a key in the dashboard with only the scopes you need (`accounts:read` and `data:read` for reads; add `trading:execute` only when placing orders).
 
 ```sh
 export FIVESOCKET_KEY=mt5_live_...
@@ -183,7 +174,7 @@ curl https://api.fivesocket.com/v1/accounts -H "Authorization: Bearer $FIVESOCKE
 curl https://api.fivesocket.com/v1/accounts/<accountId>/balance -H "Authorization: Bearer $FIVESOCKET_KEY"
 ```
 
-Runnable examples, each printing balance, open positions, last week's closed trades and recent H1 candles:
+Runnable examples live in this repo:
 
 ```sh
 cd examples/python && python3 read_account.py
@@ -191,52 +182,54 @@ cd examples/typescript && node read-account.ts
 cd examples/curl && ./read-account.sh
 ```
 
-Each folder also has a `place-order` example. It places a real market order, so it needs a key with `trading:execute`, an account linked with its trading password, and execution enabled for that account with the symbol on its allowlist. Try it on a demo account first.
+For a standalone zero-dependency Python client covering candles, prop status, backtests, and `commit_unknown` polling, see [fivesocket/fivesocket-python](https://github.com/fivesocket/fivesocket-python). For TradingView alerts via n8n or FastAPI, see [fivesocket/tradingview-mt5-webhook](https://github.com/fivesocket/tradingview-mt5-webhook).
 
 | Endpoint | Returns |
-|---|---|
-| `GET /v1/accounts` | Linked accounts and their status |
+| --- | --- |
+| `GET /v1/accounts` | Linked accounts and status |
 | `GET /v1/accounts/{id}/balance` | Balance, equity, margin, free margin, leverage, currency |
-| `GET /v1/accounts/{id}/positions` | Open positions with SL, TP, swap and profit |
+| `GET /v1/accounts/{id}/positions` | Open positions with SL, TP, swap, and profit |
 | `GET /v1/accounts/{id}/trades?from=&to=` | Closed deals, cursor-paginated (`to` is required) |
 | `GET /v1/accounts/{id}/candles?symbol=&timeframe=&count=` | Completed broker candles, M1 to D1 |
-| `GET /v1/accounts/{id}/snapshot` | Balance, positions and recent trades in one call |
-| `POST /v1/accounts/{id}/execution/orders` | Submit an order (needs `trading:execute` and an execution policy) |
+| `GET /v1/accounts/{id}/snapshot` | Balance, positions, and recent trades in one call |
+| `GET /v1/accounts/{id}/prop-status` | Daily loss and max drawdown headroom |
+| `POST /v1/accounts/{id}/backtests` | Bar-based strategy backtest on your broker's candles |
+| `POST /v1/accounts/{id}/execution/orders` | Submit an order (requires `trading:execute` and an execution policy) |
 
-Errors share one envelope, `{"error": {"code", "message", "requestId"}}`. `202 account_warming`, `429` and `503` carry `Retry-After`; the example clients honour it. Full reference: https://docs.fivesocket.com
+Errors return `{"error": {"code", "message", "requestId"}}`. HTTP `202 account_warming`, `429`, and `503` include a `Retry-After` header. Full OpenAPI docs: [docs.fivesocket.com](https://docs.fivesocket.com).
 
 ## Safety
 
-- Read-only by default. Trading stays off until you enable it for an account, with an exact list of allowed symbols and a maximum volume.
-- Your assistant never sees your broker password. It gets an OAuth token limited to the permissions you approved, which you can revoke at any time.
-- Use your MT5 investor (read-only) password if you only want the assistant to read data.
+- Accounts stay read-only until you explicitly turn trading on with a symbol allowlist and per-symbol max volume caps.
+- Your assistant gets a scoped OAuth token you can revoke at any time, never your broker password.
+- If you only want read access, link your MT5 investor password instead of the trading password.
+- For FTMO, FundedNext, and The5ers programs configured in FiveSocket, the order guard refuses API and MCP orders that would breach daily loss or max drawdown rules. Trades placed directly inside the MT5 desktop app are not intercepted.
 
 ## FAQ
 
-**Which brokers work?** Any broker that offers MetaTrader 5, including prop firms such as FTMO. You supply the server name shown in your MT5 terminal. Broker guides: https://fivesocket.com/brokers
+**Which brokers work?** Any broker offering MetaTrader 5, including prop firms like FTMO, FundedNext, and The5ers. See [fivesocket.com/brokers](https://fivesocket.com/brokers).
 
 **Does it support MetaTrader 4?** No, MT5 only.
 
-**Does it need Windows?** No. FiveSocket runs the MT5 terminal for you.
+**Does it need Windows?** No. FiveSocket hosts the MT5 terminal.
 
-**Is there a free trial?** Yes. Link your MT5 account and try it free, no card: 7 days or 100 calls, whichever comes first. Then a 7-day free trial, card required. Cancel anytime.
+**Can I try it without a card?** Yes. Turn on the read-only demo right after signup, or link your own MT5 account for 7 days or 100 calls free with no card required, followed by a 7-day card trial.
 
-**Is there a REST API too?** Yes. See [Use it from your own code](#use-it-from-your-own-code-rest-api) and https://docs.fivesocket.com
-
-**Is it free?** No. It is a paid hosted service with a 7-day free trial (card required). The code in this repository is MIT licensed.
+**Is the hosted service free?** No. Pricing starts at $9.99/mo for 1 account. The configs and example clients in this repository are MIT licensed.
 
 ## Links
 
-- Product: https://fivesocket.com
-- MT5 MCP server guide: https://fivesocket.com/mcp
-- Documentation: https://docs.fivesocket.com
+- Product: [fivesocket.com](https://fivesocket.com)
+- Free prop drawdown, lot size, and VPS calculators: [fivesocket.com/tools](https://fivesocket.com/tools)
+- Python client: [fivesocket/fivesocket-python](https://github.com/fivesocket/fivesocket-python)
+- TradingView webhook relay: [fivesocket/tradingview-mt5-webhook](https://github.com/fivesocket/tradingview-mt5-webhook)
+- Docs: [docs.fivesocket.com](https://docs.fivesocket.com)
 - Official MCP Registry: `com.fivesocket/mt5`
-- Support: hello@fivesocket.com, or open an issue in this repository
-- Privacy policy: https://fivesocket.com/privacy
-- Terms: https://fivesocket.com/terms
+- Support: hello@fivesocket.com or a GitHub issue in this repo
+- Privacy and terms: [fivesocket.com/privacy](https://fivesocket.com/privacy) and [fivesocket.com/terms](https://fivesocket.com/terms)
 
 ## License
 
-The configs and examples in this repository are released under the [MIT License](LICENSE). The FiveSocket service is a hosted product with its own [terms](https://fivesocket.com/terms) and [privacy policy](https://fivesocket.com/privacy).
+The configs, bridge packages, and examples in this repository use the [MIT License](LICENSE). The hosted FiveSocket service has its own [terms](https://fivesocket.com/terms) and [privacy policy](https://fivesocket.com/privacy).
 
 FiveSocket is not affiliated with MetaQuotes. MetaTrader 5 is a trademark of MetaQuotes Ltd.
