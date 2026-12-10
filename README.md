@@ -8,10 +8,10 @@ You do not need a Windows PC, a forex VPS, or an open MT5 terminal. MetaTrader 5
 
 - Full MCP URL: `https://api.fivesocket.com/mcp`
 - Read-only MCP URL: `https://api.fivesocket.com/mcp/read`
-- REST API base: `https://api.fivesocket.com/v1` (reference at [docs.fivesocket.com](https://docs.fivesocket.com))
-- Setup guides: [fivesocket.com/mcp](https://fivesocket.com/mcp) and [docs.fivesocket.com/mcp](https://docs.fivesocket.com/mcp)
+- REST API base: `https://api.fivesocket.com/v1` — see the [MT5 REST API overview](https://fivesocket.com/mt5-rest-api) and [API reference](https://docs.fivesocket.com)
+- Setup guides: [MT5 MCP server](https://fivesocket.com/mcp), [Connect MT5 to Claude](https://fivesocket.com/connect-mt5-to-claude), [MT5 Python on Mac](https://fivesocket.com/metatrader5-python-mac), and [MCP docs](https://docs.fivesocket.com/mcp)
 - Glama: [server listing](https://glama.ai/mcp/servers/fivesocket/mt5-mcp-server) and [hosted connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
-- Pricing: Starter $9.99/mo (1 MT5 account), Prop $19.99/mo (3 accounts), Plus $29.99/mo (5 accounts), Scale $79.99/mo (20 accounts). Link an MT5 account for 7 days or 100 calls free with no card required, then a 7-day card trial. See [fivesocket.com/pricing](https://fivesocket.com/pricing).
+- Pricing: Starter $9.99/mo (1 MT5 account), Prop $19.99/mo (3 accounts), Plus $29.99/mo (5 accounts), Scale $79.99/mo (20 accounts). Link an MT5 account for 7 days or 100 calls free with no card required, then choose a monthly plan. See [fivesocket.com/pricing](https://fivesocket.com/pricing).
 
 Because the MCP server runs at the URLs above, you do not need to install anything to connect an assistant. This repository holds client config files, stdio bridge packages, and runnable REST API examples.
 
