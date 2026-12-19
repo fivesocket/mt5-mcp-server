@@ -11,7 +11,7 @@ You do not need a Windows PC, a forex VPS, or an open MT5 terminal. MetaTrader 5
 - REST API base: `https://api.fivesocket.com/v1` — see the [MT5 REST API overview](https://fivesocket.com/mt5-rest-api) and [API reference](https://docs.fivesocket.com)
 - Setup guides: [MT5 MCP server](https://fivesocket.com/mcp), [Connect MT5 to Claude](https://fivesocket.com/connect-mt5-to-claude), [MT5 Python on Mac](https://fivesocket.com/metatrader5-python-mac), and [MCP docs](https://docs.fivesocket.com/mcp)
 - Glama: [hosted connector](https://glama.ai/mcp/connectors/com.fivesocket/mt5)
-- Pricing: Starter $9.99/mo (1 MT5 account), Prop $19.99/mo (3 accounts), Plus $29.99/mo (5 accounts), Scale $79.99/mo (20 accounts). Link an MT5 account for 7 days or 100 calls free with no card required, then choose a monthly plan. See [fivesocket.com/pricing](https://fivesocket.com/pricing).
+- Pricing: Solo $9.99/mo (1 MT5 account), Multi $19.99/mo (3 accounts), Multi 5 $29.99/mo (5 accounts), Multi 20 $79.99/mo (20 accounts). Eligible workspaces can try one linked account free for 7 days or 100 calls, whichever comes first. No card required. See [fivesocket.com/pricing](https://fivesocket.com/pricing).
 
 Because the MCP server runs at the URLs above, you do not need to install anything to connect an assistant. This repository holds client config files, stdio bridge packages, and runnable REST API examples.
 
@@ -157,7 +157,7 @@ Point any Streamable HTTP MCP client that supports OAuth 2.1 (dynamic client reg
 
 ## MCP tools
 
-Read tools on `/mcp` and `/mcp/read` are `list_connected_accounts`, `get_account_balance`, `get_open_positions`, `get_account_snapshot`, `list_closed_trades`, `list_deals`, `list_historical_orders`, `get_candles`, `get_symbol_specifications`, `export_history_page`, `prop_status`, and `run_backtest`.
+Read tools on `/mcp` and `/mcp/read` are `list_connected_accounts`, `get_account_balance`, `get_open_positions`, `get_account_snapshot`, `list_closed_trades`, `list_deals`, `list_historical_orders`, `get_candles`, `get_symbol_specifications`, `export_history_page`, `prop_status`, `get_paired_trades`, `get_performance_summary`, `get_trade_execution_audit`, and `run_backtest`.
 
 Trading tools on `/mcp` (only visible after you grant `trading:execute`) are `get_execution_configuration`, `configure_execution`, `disable_execution`, `get_execution_capabilities`, `list_working_orders`, `get_order_status`, `get_executable_symbols`, `submit_order`, `modify_order`, `cancel_order`, `modify_position_protection`, `close_position`, and `reconcile_execution_command`.
 
@@ -213,7 +213,7 @@ Errors return `{"error": {"code", "message", "requestId"}}`. HTTP `202 account_w
 
 **Does it need Windows?** No. FiveSocket hosts the MT5 terminal.
 
-**Can I try it without a card?** Yes. Turn on the read-only demo right after signup, or link your own MT5 account for 7 days or 100 calls free with no card required, followed by a 7-day card trial.
+**Can I try it without a card?** Yes. Turn on the read-only demo right after signup, or try one eligible linked account free for 7 days or 100 calls, whichever comes first. Upgrading starts a paid subscription immediately.
 
 **Is the hosted service free?** No. Pricing starts at $9.99/mo for 1 account. The configs and example clients in this repository are MIT licensed.
 
