@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fivesocket",
+  "version": "1.0.0",
+  "description": "Hosted MetaTrader 5 (MT5) MCP server. Read balances, positions, trade history, broker candles, prop-firm loss limits, and backtests without Windows or a VPS.",
+  "author": {
+    "name": "FiveSocket",
+    "email": "hello@fivesocket.com",
+    "url": "https://fivesocket.com"
+  },
+  "homepage": "https://fivesocket.com/mcp",
+  "repository": "https://github.com/fivesocket/mt5-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "fivesocket",
+    "mt5",
+    "metatrader5",
+    "metatrader-5",
+    "forex",
+    "trading",
+    "prop-firm",
+    "backtest",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "fivesocket": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

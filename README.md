@@ -30,6 +30,10 @@ Pass `--read-only` to limit the bridge to account reads. Source lives in [`npm/`
 | --- | --- |
 | [`configs/`](configs) | Full-access and read-only MCP configs for Claude Code, Cursor, VS Code, and Kiro |
 | [`.cursor-plugin/`](.cursor-plugin) and [`mcp.json`](mcp.json) | Cursor plugin manifest and server definition, with icon assets in [`assets/`](assets) |
+| [`.grok-plugin/`](.grok-plugin) and [`.mcp.json`](.mcp.json) | Grok plugin manifest and read-only remote MCP server definition |
+| [`gemini-extension.json`](gemini-extension.json) and [`GEMINI.md`](GEMINI.md) | Gemini CLI extension manifest (read-only by default) and context instructions |
+| [`skills/fivesocket/SKILL.md`](skills/fivesocket/SKILL.md) | Portable Agent Skill (`npx skills add fivesocket/mt5-mcp-server`) |
+| [`agent-plugin/`](agent-plugin) | Portable Agent Plugins v1 package (`plugin.json`, `mcp.json`, `dev.kiro/INSTRUCTIONS.md`, `skills/`) for Kiro Powers and Hermes Agent (read-only by default) |
 | [`examples/python/`](examples/python) | Zero-dependency Python scripts for reading an account and placing an order |
 | [`examples/typescript/`](examples/typescript) | TypeScript client using `fetch` for Node 22.18+ or Bun |
 | [`examples/curl/`](examples/curl) | Shell scripts for reading an account, placing an order, and checking MCP OAuth discovery |
@@ -141,6 +145,42 @@ Or add this to `~/.kiro/settings/mcp.json` (also in [`configs/kiro-read-only.jso
 ```
 
 Keep `oauthScopes` in place. Without it, Kiro requests `openid email profile offline_access`, which FiveSocket does not issue.
+
+To install as a Kiro Power (Agent Plugins v1 format, read-only by default), import `https://github.com/fivesocket/mt5-mcp-server/tree/main/agent-plugin` from Kiro's Powers panel.
+
+### Gemini CLI
+
+Install the extension (defaults to the read-only server `https://api.fivesocket.com/mcp/read` with OAuth):
+
+```sh
+gemini extensions install https://github.com/fivesocket/mt5-mcp-server
+```
+
+Then run `/mcp auth fivesocket` inside Gemini CLI to sign in. To opt into trading tools, override `fivesocket` in `~/.gemini/settings.json` with `"httpUrl": "https://api.fivesocket.com/mcp"` and enable execution per account in the FiveSocket dashboard.
+
+### Hermes Agent
+
+Install the portable Agent Plugins v1 package from [`agent-plugin/`](agent-plugin) (defaults to the read-only server `https://api.fivesocket.com/mcp/read` with OAuth):
+
+```sh
+hermes plugins install fivesocket/mt5-mcp-server/agent-plugin --no-enable
+hermes plugins enable fivesocket
+hermes mcp login fivesocket
+```
+
+To opt into trading tools, add `https://api.fivesocket.com/mcp` explicitly via `hermes mcp add fivesocket --url https://api.fivesocket.com/mcp --auth oauth` and enable execution per account in FiveSocket.
+
+### Grok
+
+This repository includes [`.grok-plugin/plugin.json`](.grok-plugin/plugin.json), [`.mcp.json`](.mcp.json) (pointing to the read-only server `https://api.fivesocket.com/mcp/read`), and [`skills/fivesocket/SKILL.md`](skills/fivesocket/SKILL.md). Users who want trading tools can switch the MCP URL to `https://api.fivesocket.com/mcp` and enable execution per account in FiveSocket.
+
+### Agent Skill (`skills.sh`)
+
+Install the FiveSocket skill into any supported agent:
+
+```sh
+npx skills add fivesocket/mt5-mcp-server
+```
 
 ### Any other MCP client
 

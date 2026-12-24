@@ -1,0 +1,14 @@
+{
+  "name": "fivesocket-mt5",
+  "version": "1.0.0",
+  "description": "Hosted MetaTrader 5 (MT5) MCP server. Read balances, positions, trade history, broker candles, prop-firm loss limits, and backtests without Windows or a VPS.",
+  "mcpServers": {
+    "fivesocket": {
+      "httpUrl": "https://api.fivesocket.com/mcp/read",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
