@@ -1,0 +1,23 @@
+{
+  "name": "fivesocket-mt5",
+  "version": "1.0.0",
+  "description": "Hosted MetaTrader 5 (MT5) MCP server. Read balances, positions, trade history, broker candles, prop-firm loss limits, and backtests without Windows or a VPS.",
+  "author": {
+    "name": "FiveSocket",
+    "email": "hello@fivesocket.com",
+    "url": "https://fivesocket.com"
+  },
+  "homepage": "https://fivesocket.com/mcp",
+  "repository": "https://github.com/fivesocket/mt5-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "fivesocket",
+    "fivesocket-mt5",
+    "mt5",
+    "metatrader-5",
+    "prop-firm",
+    "mt5-backtest",
+    "mt5-mcp"
+  ],
+  "logo": "assets/logo.png"
+}
